@@ -42,3 +42,6 @@ Los caballeros ya no son una imagen quieta: son figuras Lego en SVG animadas con
 Saltan, marchan moviendo las piernas, blanden la espada, mueven el escudo, parpadean,
 al hablar dan un salto grande con la espada en alto y el ausente duerme 💤.
 La mesa brilla, las runas giran, hay antorchas, estandartes y chispas mágicas.
+
+## Visual 3D real (v4)
+Three.js/WebGL: sala de piedra, mesa de Arturo y 12 caballeros Lego en 3D con yelmo, pluma, capa ondulante, escudo, espada, nombre y globo %. Saltan, marchan, blanden la espada y al repartir hablan por turnos. Arrastra para girar la cámara. Clic en un caballero = ausente 💤 / vuelve.
