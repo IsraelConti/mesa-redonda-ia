@@ -45,3 +45,15 @@ La mesa brilla, las runas giran, hay antorchas, estandartes y chispas mágicas.
 
 ## Visual 3D real (v4)
 Three.js/WebGL: sala de piedra, mesa de Arturo y 12 caballeros Lego en 3D con yelmo, pluma, capa ondulante, escudo, espada, nombre y globo %. Saltan, marchan, blanden la espada y al repartir hablan por turnos. Arrastra para girar la cámara. Clic en un caballero = ausente 💤 / vuelve.
+
+## Funcional v5: orden → desarrollo → descarga
+- 🎤 **Micrófono** (Web Speech, es-ES, en Chrome): dicta «Haz una APK de…».
+- Al pulsar **CONVOCAR Y HACERLO**, cada caballero responde en el panel
+  **Desarrollo en vivo** con mensajes, % y barras de progreso, y salta hablando en 3D.
+- Genera de verdad un proyecto descargable **ZIP**: app web funcionando
+  (`app-web/index.html`, lista + notas guardadas) y proyecto **Android listo
+  para compilar la APK** en Android Studio (`android/`, WebView), más
+  `plan-mesa.txt` y `desarrollo.log`.
+- Botón **DESCARGAR RESULTADO** en el panel cuando termina.
+- Nota honesta: el trabajo se genera en el navegador; las IA externas se abren
+  con su encargo copiado, no se les teclean contraseñas.

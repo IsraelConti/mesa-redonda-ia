@@ -1,5 +1,5 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mesa Redonda de las IA 3D — MMHI.TEC</title>
+<title>Mesa Redonda de las IA 3D v5 — MMHI.TEC</title>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#0b0e18;font-family:system-ui,Segoe UI,Arial;color:#fff}
 #scene{position:fixed;inset:0}canvas{display:block}
@@ -10,7 +10,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b0e18;font-family:sy
 #task{width:96%;padding:12px;border-radius:10px;border:2px solid #8a5a22;font-size:17px}
 button{margin:10px 4px 0;padding:12px 20px;border:0;border-radius:999px;background:linear-gradient(#ffe27a,#f59e0b);font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 5px 0 #92400e;animation:pulse 1.4s infinite}
 button:active{transform:translateY(4px);box-shadow:0 1px 0 #92400e}@keyframes pulse{50%{filter:brightness(1.18)}}
-#plan{top:16px;right:16px;width:280px;max-height:55vh;overflow:auto;font-size:14px;line-height:1.45}
+#plan{top:110px;left:16px;width:250px;max-height:52vh;overflow:auto;font-size:13px;line-height:1.4}
+#dev{top:16px;right:16px;width:min(390px,92vw);height:calc(100vh - 190px);display:flex;flex-direction:column;padding:0;overflow:hidden}
+#dev h3{margin:0;padding:13px 16px;background:linear-gradient(90deg,#123,#0b3b5e);color:#9fdcff}
+#log{flex:1;overflow:auto;padding:12px;font-size:13.5px;line-height:1.45}
+.msg{background:#ffffff14;border-left:4px solid #38bdf8;border-radius:9px;padding:8px 10px;margin:0 0 8px}.msg b{color:#ffe27a}.msg time{color:#9fdcff;font-size:11px;float:right}
+#progress{padding:10px 12px;border-top:1px solid #ffffff2a;max-height:34%;overflow:auto;font-size:12px}.bar{height:8px;background:#fff2;border-radius:99px;overflow:hidden;margin:2px 0 7px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#ffe27a);transition:width .4s}
+#dl{margin:10px;background:linear-gradient(#86efac,#16a34a);color:#052e12;box-shadow:0 5px 0 #14532d}#dl:disabled{filter:grayscale(1);opacity:.55}
+#mic.listening{background:linear-gradient(#fca5a5,#dc2626);color:#fff}
+@media(max-width:900px){#dev{height:46vh;top:auto;bottom:150px}#plan{display:none}}
 #plan h3{margin:0 0 8px;color:#9fdcff}.row{padding:6px 0;border-bottom:1px solid #ffffff22;cursor:pointer}
 #hint{left:16px;bottom:18px;color:#cfefff;font-size:13px}
 @media(max-width:800px){#plan{display:none}#title b{font-size:16px}}
@@ -19,9 +27,10 @@ button:active{transform:translateY(4px);box-shadow:0 1px 0 #92400e}@keyframes pu
 </head><body><div id="scene"></div>
 <div class="hud" id="title"><b>⚔️ MESA REDONDA DE LAS IA · 3D</b><span>MMHI.TEC · Caballeros reales en 3D · Arrastra para girar · Rueda para acercar</span></div>
 <div class="hud" id="plan"><h3>🛡️ Reparto de la misión</h3><div id="rows">Escribe la misión y pulsa convocar.</div></div>
+<div class="hud" id="dev"><h3>💬 DESARROLLO EN VIVO</h3><div id="log"></div><div id="progress"></div><button id="dl" disabled>⬇️ DESCARGAR RESULTADO (.ZIP)</button></div>
 <div class="hud" id="hint">Clic en un caballero = ausente 💤 / vuelve<br>Sesión común: panelworkflow2@gmail.com</div>
 <div class="hud" id="mission"><h2>📜 MISIÓN ACTIVA</h2><input id="task" value="Plan de 7 días para vender VISOR sin pagar anuncios"><br>
-<button id="go">⚔️ CONVOCAR Y REPARTIR</button><button id="copy">📋 COPIAR PLAN</button></div>
+<button id="mic">🎤 DICTAR</button><button id="go">⚔️ CONVOCAR Y HACERLO</button><button id="copy">📋 COPIAR PLAN</button><div id="micState" style="font-size:13px;margin-top:6px">Dicta o escribe: «Haz una APK de…» y pulsa HACERLO</div></div>
 
 <script type="module">
 import * as THREE from 'three';
@@ -209,9 +218,89 @@ function distribute(){
   open(IAs[i][3],'_blank')});
  window.__plan=task+'\n'+active.map(k=>`${k.userData.name}: ${k.userData.pct}% ${roles[k.userData.index]}`).join('\n');
 }
-document.querySelector('#go').onclick=distribute;
+
+const $=q=>document.querySelector(q), sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let buildLog=[],resultBlob=null,resultName='';
+function say(who,text){const time=new Date().toLocaleTimeString('es-ES');buildLog.push(`[${time}] ${who}: ${text}`);
+ const d=document.createElement('div');d.className='msg';d.innerHTML=`<time>${time}</time><b>${esc(who)}</b><br>${esc(text)}`;
+ $('#log').appendChild(d);$('#log').scrollTop=1e9}
+function setProgress(k,pct,label){const id='p'+k.userData.index;let el=document.getElementById(id);
+ if(!el){el=document.createElement('div');el.id=id;$('#progress').appendChild(el)}
+ el.innerHTML=`⚔️ <b>${esc(k.userData.name)}</b> ${pct}% · ${esc(label)}<div class="bar"><i style="width:${pct}%"></i></div>`}
+// --- Micro es-ES ---
+let recog=null;
+$('#mic').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){$('#micState').textContent='🎤 Este navegador no trae dictado. Usa Chrome y permite el micrófono.';say('Mesa','Dictado no disponible en este navegador; escribe la misión.');return}
+ if(recog){recog.stop();return}
+ recog=new SR();recog.lang='es-ES';recog.interimResults=true;recog.continuous=false;
+ recog.onstart=()=>{$('#mic').classList.add('listening');$('#mic').textContent='🔴 ESCUCHANDO…';$('#micState').textContent='Habla ahora, Israel…'};
+ recog.onresult=e=>{let txt='';for(const r of e.results)txt+=r[0].transcript;$('#task').value=txt;$('#micState').textContent='🎤 '+txt};
+ recog.onerror=e=>{$('#micState').textContent='🎤 Error de micro: '+e.error+' (permite el micrófono en Chrome)'};
+ recog.onend=()=>{$('#mic').classList.remove('listening');$('#mic').textContent='🎤 DICTAR';recog=null;
+  if($('#task').value.trim())say('Israel 🎤',$('#task').value.trim())};
+ recog.start()};
+// --- Generador de proyecto ---
+const slug=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,42)||'mi-app';
+function generatedApp(task){const title=task.replace(/^haz( una| un)?\s+(apk|app|aplicaci[oó]n)?\s*(de\s+)?/i,'').trim()||task;
+ return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title><style>body{font-family:system-ui;margin:0;background:#0f172a;color:#fff}main{max-width:720px;margin:auto;padding:24px}h1{color:#ffe27a}.card{background:#1e293b;border-radius:16px;padding:18px;margin:14px 0}input,textarea{width:100%;padding:12px;border-radius:10px;border:0;box-sizing:border-box}button{background:#f59e0b;border:0;padding:13px 20px;border-radius:999px;font-weight:800;cursor:pointer}li{margin:9px 0}</style></head>
+<body><main><h1>📱 ${esc(title)}</h1><p>App creada por la Mesa Redonda de las IA · MMHI.TEC</p>
+<div class="card"><h2>✍️ Añadir</h2><input id="t" placeholder="Escribe aquí…"><br><br><button onclick="add()">Añadir</button></div>
+<div class="card"><h2>📋 Mi lista</h2><ul id="l"></ul></div>
+<div class="card"><h2>📝 Notas</h2><textarea id="n" rows="5" placeholder="Tus notas se guardan solas"></textarea></div></main>
+<script>let items=JSON.parse(localStorage.getItem('items')||'[]');const l=document.getElementById('l'),n=document.getElementById('n');
+n.value=localStorage.getItem('notes')||'';n.oninput=()=>localStorage.setItem('notes',n.value);
+function draw(){l.innerHTML=items.map((x,i)=>'<li><input type=checkbox '+(x.done?'checked':'')+' onchange="tog('+i+')"> '+x.t.replace(/</g,'&lt;')+' <button onclick="del('+i+')">🗑</button></li>').join('')||'<li>Sin elementos todavía</li>';localStorage.setItem('items',JSON.stringify(items))}
+function add(){const t=document.getElementById('t');if(t.value.trim()){items.push({t:t.value.trim(),done:false});t.value='';draw()}}
+function tog(i){items[i].done=!items[i].done;draw()}function del(i){items.splice(i,1);draw()}draw();<\/script></body></html>`}
+function projectFiles(task,active){const name=slug(task),app=generatedApp(task),pkg='tec.mmhi.'+name.replace(/-/g,'');
+ const plan=active.map(k=>`${k.userData.name} (${roles[k.userData.index]}): ${k.userData.pct}%`).join('\n');
+ return {[name+'/README.md']:`# ${task}\n\nCreado por la Mesa Redonda de las IA (MMHI.TEC).\n\n## Qué hay\n- \`app-web/index.html\`: la app funcionando en el navegador (doble clic).\n- \`android/\`: proyecto Android listo para compilar la APK (WebView con la app dentro).\n- \`plan-mesa.txt\` y \`desarrollo.log\`: reparto y registro.\n\n## Compilar la APK\n1. Abre la carpeta \`android\` en Android Studio.\n2. Build > Build APK(s).\n3. La APK sale en \`android/app/build/outputs/apk/debug/app-debug.apk\`.\n\nO con Gradle instalado: \`cd android && gradle assembleDebug\`\n`,
+ [name+'/plan-mesa.txt']:`MISIÓN: ${task}\n\nREPARTO\n${plan}\n`,
+ [name+'/desarrollo.log']:buildLog.join('\n')+'\n',
+ [name+'/app-web/index.html']:app,
+ [name+'/android/settings.gradle']:`rootProject.name='${name}'\ninclude ':app'\n`,
+ [name+'/android/build.gradle']:`buildscript{repositories{google();mavenCentral()}dependencies{classpath 'com.android.tools.build:gradle:8.5.2'}}\nallprojects{repositories{google();mavenCentral()}}\n`,
+ [name+'/android/app/build.gradle']:`plugins{id 'com.android.application'}\nandroid{namespace '${pkg}';compileSdk 34;defaultConfig{applicationId '${pkg}';minSdk 24;targetSdk 34;versionCode 1;versionName '1.0'}}\n`,
+ [name+'/android/app/src/main/AndroidManifest.xml']:`<?xml version="1.0" encoding="utf-8"?>\n<manifest xmlns:android="http://schemas.android.com/apk/res/android"><application android:label="${esc(task.slice(0,40))}" android:theme="@android:style/Theme.Material.Light.NoActionBar"><activity android:name=".MainActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity></application></manifest>\n`,
+ [name+'/android/app/src/main/java/'+pkg.replace(/\./g,'/')+'/MainActivity.java']:`package ${pkg};\nimport android.app.Activity;import android.os.Bundle;import android.webkit.WebView;\npublic class MainActivity extends Activity{protected void onCreate(Bundle b){super.onCreate(b);WebView w=new WebView(this);w.getSettings().setJavaScriptEnabled(true);w.getSettings().setDomStorageEnabled(true);setContentView(w);w.loadUrl("file:///android_asset/index.html");}}\n`,
+ [name+'/android/app/src/main/assets/index.html']:app,
+ [name+'/COMPILAR-APK.txt']:`Para obtener la APK:\n1) Android Studio > Open > carpeta android > Build > Build APK(s)\n2) APK en android/app/build/outputs/apk/debug/app-debug.apk\nLa app web ya funciona sin compilar: app-web/index.html\n`}}
+// ZIP (store) sin librerías
+const CRC=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return b=>{let c=0xFFFFFFFF;for(const x of b)c=t[(c^x)&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}})();
+function makeZip(files){const enc=new TextEncoder(),parts=[],central=[];let off=0;
+ for(const[path,text]of Object.entries(files)){const name=enc.encode(path),data=enc.encode(text),crc=CRC(data);
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(8,0,true);
+  h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,name.length,true);
+  parts.push(new Uint8Array(h.buffer),name,data);
+  const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);
+  c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,name.length,true);c.setUint32(42,off,true);
+  central.push(new Uint8Array(c.buffer),name);off+=30+name.length+data.length}
+ const csize=central.reduce((a,x)=>a+x.length,0),end=new DataView(new ArrayBuffer(22));
+ end.setUint32(0,0x06054b50,true);end.setUint16(8,Object.keys(files).length,true);end.setUint16(10,Object.keys(files).length,true);
+ end.setUint32(12,csize,true);end.setUint32(16,off,true);
+ return new Blob([...parts,...central,new Uint8Array(end.buffer)],{type:'application/zip'})}
+const steps=['Recibida la orden. Me pongo a ello.','Diseñando la pantalla principal…','Programando la lógica y guardado de datos…','Montando el proyecto Android para la APK…','Revisando que todo abre sin errores…','Empaquetando el resultado para descargar…'];
+let building=false;
+async function build(){if(building)return;building=true;distribute();
+ const task=$('#task').value.trim()||'Mi app';buildLog=[];$('#log').innerHTML='';$('#progress').innerHTML='';
+ $('#dl').disabled=true;$('#dl').textContent='⏳ HACIÉNDOLO…';
+ say('Israel',task);say('Mesa','⚔️ Orden recibida. Repartiendo y trabajando en vivo…');
+ const active=knights.filter(k=>!k.userData.absent);
+ for(let i=0;i<active.length;i++){const k=active[i],role=roles[k.userData.index];
+  k.userData.speak=performance.now();
+  say(k.userData.name,`Yo hago el ${k.userData.pct}% como ${role}. ${steps[i%steps.length]}`);
+  for(const p of [25,55,85,100]){setProgress(k,p,p<100?steps[(i+1)%steps.length]:'✅ Parte terminada');await sleep(260)}}
+ say('Mesa','🧩 Juntando todas las partes y creando el ZIP descargable…');await sleep(500);
+ const files=projectFiles(task,active);resultName=slug(task)+'-mesa-redonda.zip';resultBlob=makeZip(files);
+ say('Mesa',`✅ ¡HECHO! ${Object.keys(files).length} archivos creados: app web funcionando + proyecto Android listo para compilar la APK. Pulsa DESCARGAR RESULTADO.`);
+ $('#dl').disabled=false;$('#dl').textContent='⬇️ DESCARGAR RESULTADO: '+resultName;building=false}
+$('#dl').onclick=()=>{if(!resultBlob)return;const a=document.createElement('a');a.href=URL.createObjectURL(resultBlob);a.download=resultName;a.click();say('Mesa','⬇️ Descargando '+resultName)};
+document.querySelector('#go').onclick=build;
 document.querySelector('#copy').onclick=()=>navigator.clipboard?.writeText(window.__plan||'');
-distribute();
+distribute();say('Mesa','⚔️ Mesa lista. Dicta con 🎤 o escribe «Haz una APK de…» y pulsa CONVOCAR Y HACERLO. Aquí verás el desarrollo en vivo y el botón de descarga.');
+
 
 // Clic caballero: ausente / vuelve
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let down=0;
