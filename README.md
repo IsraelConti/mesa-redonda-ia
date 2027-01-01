@@ -13,7 +13,7 @@ Programa independiente y gracioso: las IA gratuitas son caballeros tipo Lego sen
 
 ## Instalar / ejecutar
 ```bash
-git clone <URL-DE-ESTE-REPO>
+git clone https://github.com/IsraelConti/mesa-redonda-ia.git
 cd mesa-redonda-ia
 npm start
 ```
@@ -31,3 +31,8 @@ npm run build
 gh auth login
 gh repo create IsraelConti/mesa-redonda-ia --public --source=. --remote=origin --push
 ```
+
+## Visual real
+La página usa `assets/mesa-redonda.webp`: mesa de Arturo con caballeros Lego reales, escudos, reinos, nombres y globos % interactivos sobre la misma imagen. La misión se escribe en el pergamino central.
+
+En Windows: doble clic en `INSTALAR.bat`.

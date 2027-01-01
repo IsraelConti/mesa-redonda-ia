@@ -1,68 +1,103 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mesa Redonda de las IA — MMHI.TEC</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial;background:radial-gradient(circle at 50% 35%,#2b1b4d,#0b0718 65%);color:#fff;overflow-x:hidden}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px}h1{margin:0;font-size:clamp(20px,3vw,34px)} .sub{opacity:.75;font-size:13px}
-button{background:linear-gradient(135deg,#f5c542,#ff8a00);border:0;border-radius:999px;padding:11px 18px;font-weight:800;cursor:pointer}button.ghost{background:#ffffff1a;color:#fff;border:1px solid #fff3}
-main{display:grid;grid-template-columns:minmax(620px,1fr) 380px;gap:16px;padding:0 16px 20px}@media(max-width:1000px){main{grid-template-columns:1fr}}
-#stage{position:relative;min-height:820px;border-radius:28px;background:radial-gradient(circle,#3a2566 0 34%,#1a1033 35% 62%,#0d0820);box-shadow:inset 0 0 80px #000;overflow:hidden}
-#table{position:absolute;left:50%;top:50%;width:430px;height:430px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#8b5a2b 0 55%,#5d3413 56% 72%,#f5c542 73% 75%,#3b1f08 76%);box-shadow:0 30px 70px #000,inset 0 0 50px #0008;display:flex;align-items:center;justify-content:center;text-align:center;padding:54px}
-#center{width:100%}textarea{width:100%;height:110px;border-radius:18px;border:2px solid #f5c542;padding:12px;font-size:16px;resize:none}
-.knight{position:absolute;width:86px;transform:translate(-50%,-50%);text-align:center;cursor:pointer;transition:.3s;filter:drop-shadow(0 10px 10px #0009)}
-.knight:hover{transform:translate(-50%,-56%) scale(1.08);z-index:5}.absent{opacity:.35;filter:grayscale(1)}.absent .fig{transform:rotate(-8deg)}
-.bubble{position:absolute;right:-8px;top:-16px;background:#fff;color:#111;border-radius:999px;padding:2px 7px;font-size:12px;font-weight:900;box-shadow:0 4px 10px #0006}
-.name{font-size:10px;font-weight:800;text-shadow:0 2px 4px #000;white-space:nowrap}.reino{font-size:8px;opacity:.8}
-.fig{width:54px;height:72px;margin:auto;position:relative;animation:bob 2.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}
-.head{width:34px;height:30px;background:#f7c948;border:3px solid #0003;border-radius:9px;margin:auto;position:relative}.head:before{content:"";position:absolute;left:4px;right:4px;top:-13px;height:16px;background:var(--c);border-radius:50% 50% 4px 4px;border:2px solid #fff6}
-.eyes{position:absolute;top:11px;left:7px;width:5px;height:7px;background:#111;border-radius:50%;box-shadow:15px 0 #111}.smile{position:absolute;top:18px;left:12px;width:10px;height:6px;border-bottom:3px solid #111;border-radius:50%}
-.body{width:44px;height:34px;background:var(--c);margin:-2px auto 0;border-radius:8px 8px 4px 4px;border:3px solid #0004;position:relative}.shield{position:absolute;left:50%;top:5px;transform:translateX(-50%);width:22px;height:26px;background:linear-gradient(135deg,#fff8,#0003),var(--c);clip-path:polygon(50% 100%,0 75%,0 0,100% 0,100% 75%);border:2px solid gold;color:#fff;font-size:11px;font-weight:900;display:grid;place-items:center}
-.legs{width:38px;height:14px;margin:auto;background:linear-gradient(90deg,#222 0 45%,transparent 45% 55%,#222 55%)}
-.panel{background:#ffffff12;border:1px solid #fff2;border-radius:24px;padding:16px;backdrop-filter:blur(10px)} .card{background:#0006;border-radius:16px;padding:12px;margin:10px 0}
-a{color:#ffd166}.small{font-size:12px;opacity:.8}.bar{height:9px;background:#fff2;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#f5c542,#ef4444)}
-select,input{background:#fff;border-radius:10px;padding:8px;border:0}
+*{box-sizing:border-box}body{margin:0;background:#120b06;color:#fff;font-family:Inter,system-ui,Segoe UI,Arial}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;margin:auto;background:url(assets/mesa-redonda.webp) center/cover no-repeat;overflow:hidden;box-shadow:0 0 60px #000}
+.bubble{position:absolute;transform:translate(-50%,-50%);border:0;border-radius:18px;padding:1.1% 1.8%;font-weight:900;font-size:clamp(13px,2.4vw,34px);cursor:pointer;box-shadow:0 8px 20px #0009;color:#123}
+.bubble:after{content:"";position:absolute;left:45%;bottom:-9px;border:6px solid transparent;border-top-color:inherit}
+.bubble.absent{filter:grayscale(1);opacity:.55}
+#mission{position:absolute;left:39.5%;top:56%;width:24%;height:13%;background:transparent;border:2px dashed #7a4a1599;border-radius:8px;padding:8px;font:600 clamp(11px,1.25vw,18px) Georgia;color:#3b2410;resize:none;outline:none}
+#mission:focus{background:#fff3d655;border-color:#8a5a12}
+#convene{position:absolute;left:50%;top:72.5%;transform:translateX(-50%);background:linear-gradient(135deg,#f5c542,#ff8a00);border:0;border-radius:999px;padding:10px 20px;font-weight:900;font-size:clamp(12px,1.4vw,19px);cursor:pointer;box-shadow:0 10px 24px #000a}
+#sessions{position:absolute;left:50%;bottom:8.5%;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:96%}
+#sessions button{background:#111c;border:1px solid #f5c542;color:#fff;border-radius:999px;padding:6px 10px;font-weight:700;cursor:pointer;font-size:clamp(10px,1vw,14px)}
+#sessions button:hover{background:#f5c542;color:#111}
+#email{position:absolute;top:12.5%;right:2%;background:#000b;border:1px solid #f5c542;border-radius:999px;padding:6px 12px;font-size:clamp(10px,1vw,14px)}
+main{max-width:1200px;margin:auto;padding:16px}.card{background:#ffffff14;border:1px solid #fff2;border-radius:16px;padding:12px;margin:10px 0}
+a{color:#ffd166}.bar{height:9px;background:#fff2;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#f5c542,#ef4444)}
+button.act{background:#f5c542;border:0;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer}
+
+#stage:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 58%,transparent 35%,#ffd16622 48%,transparent 62%);animation:glow 2.8s ease-in-out infinite;pointer-events:none}
+#stage:before{content:"";position:absolute;top:-20%;left:-30%;width:35%;height:140%;background:linear-gradient(100deg,transparent,#fff5,transparent);transform:rotate(18deg);animation:sweep 5s ease-in-out infinite;pointer-events:none;z-index:3}
+@keyframes glow{50%{opacity:.25;transform:scale(1.04)}}
+@keyframes sweep{0%,55%{left:-35%}85%,100%{left:115%}}
+.bubble{animation:pulse 1.6s ease-in-out infinite;z-index:5}
+.bubble:hover{scale:1.18}
+@keyframes pulse{50%{transform:translate(-50%,-58%) scale(1.09)}}
+.bubble.speaking{animation:talk .45s ease-in-out infinite;background:#fff!important;outline:4px solid #f5c542}
+@keyframes talk{50%{transform:translate(-50%,-72%) scale(1.22) rotate(-2deg)}}
+.bubble.absent{animation:sleep 2.4s ease-in-out infinite}
+@keyframes sleep{50%{transform:translate(-50%,-42%) rotate(4deg)}}
+#speech{position:absolute;left:50%;top:15%;transform:translateX(-50%);z-index:8;background:#fff;color:#111;border-radius:18px;padding:10px 16px;font-weight:900;display:none;box-shadow:0 12px 30px #000a;animation:pop .35s}
+@keyframes pop{from{scale:.6;opacity:0}}
+#convene{animation:pulseBtn 1.8s infinite}@keyframes pulseBtn{50%{scale:1.06;filter:brightness(1.15)}}
 </style></head><body>
-<header><div><h1>⚔️ Mesa Redonda de las IA</h1><div class="sub">Caballeros Lego de cada reino · Sesión común: panelworkflow2@gmail.com (login manual, sin contraseñas en el programa)</div></div>
-<div><button class="ghost" onclick="resetAll()">Reiniciar mesa</button> <button onclick="exportPlan()">Exportar plan</button></div></header>
-<main><section id="stage"><div id="table"><div id="center"><h2>👑 La tarea del Rey</h2><textarea id="task" placeholder="Escribe aquí la misión: ej. haz una app de tienda con WhatsApp, diseño e investigación..."></textarea><br><br><button onclick="convene()">⚔️ Convocar y repartir</button><p class="small">Clic en un caballero: presente → ausente por límite → vuelve</p></div></div></section>
-<aside class="panel"><h2>🗳️ Consejo y reparto</h2><div id="status" class="card">Esperando misión…</div><div id="plan"></div>
-<h3>Cómo funciona</h3><p class="small">Votan las presentes según la misión, se reparten el 100%, sube su % de uso y al llegar al límite quedan ausentes hasta que vuelvan. Cada tarjeta abre su IA para pegar el encargo con la sesión común.</p></aside></main>
+<section id="stage" aria-label="Mesa Redonda de las IA">
+<div id="speech"></div><div id="email">Sesión común: <b>panelworkflow2@gmail.com</b></div>
+<textarea id="mission" placeholder="Escribe aquí la misión del Rey…"></textarea>
+<button id="convene" onclick="convene()">⚔️ Convocar y repartir</button>
+<div id="sessions"></div>
+</section>
+<main><h2>🗳️ Consejo, reparto y sesiones</h2>
+<p>Pulsa un globo % para marcar ese caballero ausente por límite o reactivarlo. Abre cada IA y entra manualmente con <b>panelworkflow2@gmail.com</b>; el programa no guarda ni teclea contraseñas ni códigos.</p>
+<div id="status" class="card">Esperando misión…</div><div id="plan"></div>
+<button class="act" onclick="exportPlan()">Exportar plan</button>
+<button class="act" onclick="localStorage.removeItem('mesaIA2');location.reload()">Reiniciar mesa</button>
+</main>
 <script>
-const IAS=[{"name": "ChatGPT", "reino": "OpenAI", "color": "#10a37f", "url": "https://chatgpt.com", "tags": "general codigo voz imagen"}, {"name": "Gemini", "reino": "Google", "color": "#4285f4", "url": "https://gemini.google.com", "tags": "general investigacion voz google"}, {"name": "Claude", "reino": "Anthropic", "color": "#d97757", "url": "https://claude.ai", "tags": "codigo escritura documentos"}, {"name": "Grok", "reino": "xAI", "color": "#e5e7eb", "url": "https://grok.com", "tags": "actualidad voz imagen"}, {"name": "Meta AI", "reino": "Meta", "color": "#0082fb", "url": "https://www.meta.ai", "tags": "general voz imagen"}, {"name": "Muse", "reino": "Meta", "color": "#7c3aed", "url": "https://muse.ai", "tags": "agente tareas memoria"}, {"name": "Copilot", "reino": "Microsoft", "color": "#00bcf2", "url": "https://copilot.microsoft.com", "tags": "general office voz"}, {"name": "Perplexity", "reino": "Perplexity", "color": "#20b8cd", "url": "https://www.perplexity.ai", "tags": "investigacion fuentes"}, {"name": "DeepSeek", "reino": "DeepSeek", "color": "#4d6bfe", "url": "https://chat.deepseek.com", "tags": "codigo razonamiento"}, {"name": "Mistral", "reino": "Mistral", "color": "#ff7000", "url": "https://chat.mistral.ai", "tags": "codigo general"}, {"name": "Qwen", "reino": "Alibaba", "color": "#6c3ce9", "url": "https://chat.qwen.ai", "tags": "codigo general"}, {"name": "Kimi", "reino": "Moonshot", "color": "#111827", "url": "https://www.kimi.com", "tags": "documentos investigacion"}, {"name": "GLM", "reino": "Zhipu", "color": "#3859ff", "url": "https://chatglm.cn", "tags": "codigo general"}, {"name": "MiniMax", "reino": "MiniMax", "color": "#ff4d6d", "url": "https://www.minimax.io", "tags": "voz video general"}, {"name": "Poe", "reino": "Quora", "color": "#5d5fef", "url": "https://poe.com", "tags": "general bots"}, {"name": "HuggingChat", "reino": "Hugging Face", "color": "#ffcc00", "url": "https://huggingface.co/chat", "tags": "modelos abiertos"}, {"name": "Duck.ai", "reino": "DuckDuckGo", "color": "#de5833", "url": "https://duck.ai", "tags": "privacidad general"}, {"name": "Pi", "reino": "Inflection", "color": "#8a6d3b", "url": "https://pi.ai", "tags": "voz conversacion"}, {"name": "Luzia", "reino": "Luzia", "color": "#00c2a8", "url": "https://www.luzia.com", "tags": "whatsapp general"}, {"name": "Manus", "reino": "Manus", "color": "#111111", "url": "https://manus.im", "tags": "agente tareas"}, {"name": "Genspark", "reino": "Genspark", "color": "#6e56cf", "url": "https://www.genspark.ai", "tags": "investigacion agente"}, {"name": "Coze", "reino": "ByteDance", "color": "#4e40e5", "url": "https://www.coze.com", "tags": "bots agente"}, {"name": "GitHub Copilot", "reino": "GitHub", "color": "#24292f", "url": "https://github.com/features/copilot", "tags": "codigo"}, {"name": "Cursor", "reino": "Cursor", "color": "#000000", "url": "https://cursor.com", "tags": "codigo"}, {"name": "Windsurf", "reino": "Windsurf", "color": "#09b6a2", "url": "https://windsurf.com", "tags": "codigo"}, {"name": "Replit", "reino": "Replit", "color": "#f26207", "url": "https://replit.com", "tags": "codigo apps"}, {"name": "Bolt", "reino": "StackBlitz", "color": "#1389fd", "url": "https://bolt.new", "tags": "apps web codigo"}, {"name": "Lovable", "reino": "Lovable", "color": "#ff5c8a", "url": "https://lovable.dev", "tags": "apps web"}, {"name": "v0", "reino": "Vercel", "color": "#000000", "url": "https://v0.app", "tags": "web diseno codigo"}, {"name": "Leonardo", "reino": "Leonardo", "color": "#b24bf3", "url": "https://leonardo.ai", "tags": "imagen"}, {"name": "Ideogram", "reino": "Ideogram", "color": "#ff4f00", "url": "https://ideogram.ai", "tags": "imagen texto"}, {"name": "Firefly", "reino": "Adobe", "color": "#eb1000", "url": "https://firefly.adobe.com", "tags": "imagen video"}, {"name": "Runway", "reino": "Runway", "color": "#00c853", "url": "https://runwayml.com", "tags": "video"}, {"name": "Kling", "reino": "Kuaishou", "color": "#ff6a00", "url": "https://klingai.com", "tags": "video"}, {"name": "ElevenLabs", "reino": "ElevenLabs", "color": "#000000", "url": "https://elevenlabs.io", "tags": "voz audio"}, {"name": "Suno", "reino": "Suno", "color": "#ff3d7f", "url": "https://suno.com", "tags": "musica audio"}];
-let state=JSON.parse(localStorage.getItem('mesaIA')||'{}');
-IAS.forEach((x,i)=>{state[x.name]??={use:(i*7)%55,absent:false,until:0}});
+const IAS=[
+{name:"Gemini",reino:"Google",color:"#bfe3ff",url:"https://gemini.google.com",tags:"general investigacion google voz",x:17,y:27,use:85},
+{name:"ChatGPT",reino:"OpenAI",color:"#7ee787",url:"https://chatgpt.com",tags:"general codigo voz imagen",x:45,y:21,use:92},
+{name:"Claude",reino:"Anthropic",color:"#c4b5fd",url:"https://claude.ai",tags:"codigo escritura documentos",x:68,y:22,use:88},
+{name:"Meta AI",reino:"Meta",color:"#ffb86b",url:"https://www.meta.ai",tags:"general voz imagen",x:86,y:33,use:80},
+{name:"DeepSeek",reino:"DeepSeek",color:"#d1d5db",url:"https://chat.deepseek.com",tags:"codigo razonamiento",x:69,y:58,use:78},
+{name:"Mistral",reino:"Mistral",color:"#5eead4",url:"https://chat.mistral.ai",tags:"codigo general",x:17,y:55,use:75},
+{name:"Grok",reino:"xAI",color:"#f3f4f6",url:"https://grok.com",tags:"actualidad voz imagen"},
+{name:"Copilot",reino:"Microsoft",color:"#7dd3fc",url:"https://copilot.microsoft.com",tags:"general office voz"},
+{name:"Perplexity",reino:"Perplexity",color:"#67e8f9",url:"https://www.perplexity.ai",tags:"investigacion fuentes"},
+{name:"Muse",reino:"Meta",color:"#c4b5fd",url:"https://muse.ai",tags:"agente tareas memoria"},
+{name:"Qwen",reino:"Alibaba",color:"#ddd6fe",url:"https://chat.qwen.ai",tags:"codigo general"},
+{name:"Poe",reino:"Quora",color:"#c7d2fe",url:"https://poe.com",tags:"general bots"}];
+let state=JSON.parse(localStorage.getItem('mesaIA2')||'{}');
+IAS.forEach((x,i)=>state[x.name]??={use:x.use??(40+i*4)%80,absent:false});
 const stage=document.getElementById('stage');
-function save(){localStorage.setItem('mesaIA',JSON.stringify(state))}
+function save(){localStorage.setItem('mesaIA2',JSON.stringify(state))}
 function draw(){
- document.querySelectorAll('.knight').forEach(e=>e.remove());
- const W=stage.clientWidth,H=stage.clientHeight,cx=W/2,cy=H/2;
- IAS.forEach((x,i)=>{
-  const ring=i<18?0:1, idx=ring?i-18:i, total=ring?IAS.length-18:18;
-  const a=(idx/total)*Math.PI*2-Math.PI/2, rx=ring?W*.46:W*.36, ry=ring?H*.46:H*.36;
-  const s=state[x.name], d=document.createElement('div');
-  d.className='knight'+(s.absent?' absent':''); d.style.left=(cx+Math.cos(a)*rx)+'px'; d.style.top=(cy+Math.sin(a)*ry)+'px'; d.style.setProperty('--c',x.color);
-  d.title=x.name+' · '+x.reino+' · '+x.tags;
-  d.innerHTML=`<div class="bubble">${s.absent?'💤':s.use+'%'}</div><div class="fig"><div class="head"><div class="eyes"></div><div class="smile"></div></div><div class="body"><div class="shield">${x.name[0]}</div></div><div class="legs"></div></div><div class="name">${x.name}</div><div class="reino">Reino ${x.reino}</div>`;
-  d.onclick=()=>{s.absent=!s.absent; if(!s.absent&&s.use>=100)s.use=0; save();draw()};
-  stage.appendChild(d);
- });
+ document.querySelectorAll('.bubble').forEach(e=>e.remove());
+ IAS.filter(x=>x.x).forEach(x=>{const s=state[x.name],b=document.createElement('button');
+  b.className='bubble'+(s.absent?' absent':'');b.style.left=x.x+'%';b.style.top=x.y+'%';b.style.background=x.color;
+  b.textContent=s.absent?'💤':s.use+'%';b.title=x.name+' · Reino '+x.reino+' — clic: ausente/volver';
+  b.onclick=()=>{s.absent=!s.absent;if(!s.absent&&s.use>=100)s.use=0;save();draw()};stage.appendChild(b)});
+ document.getElementById('sessions').innerHTML=
+  IAS.map(x=>`<button onclick="window.open('${x.url}','_blank')">${state[x.name].absent?'💤 ':''}${x.name} ↗</button>`).join('')+
+  `<button onclick="openAll()">Abrir todas</button>`;
 }
-function score(x,task){let s=10+Math.random()*8; x.tags.split(' ').forEach(t=>{if(task.includes(t))s+=35}); if(/app|web|tienda|programa|codigo/.test(task)&&/codigo|apps|web|agente/.test(x.tags))s+=30; if(/video/.test(task)&&x.tags.includes('video'))s+=40; if(/imagen|foto|diseno/.test(task)&&/imagen|diseno/.test(x.tags))s+=40; if(/voz|audio|musica/.test(task)&&/voz|audio|musica/.test(x.tags))s+=40; if(/investiga|busca|fuentes/.test(task)&&/investigacion|fuentes/.test(x.tags))s+=40; return s}
+function openAll(){IAS.filter(x=>!state[x.name].absent).forEach((x,i)=>setTimeout(()=>window.open(x.url,'_blank'),i*350))}
 let lastPlan=[];
+function score(x,t){let s=10+Math.random()*8;x.tags.split(' ').forEach(k=>{if(t.includes(k))s+=35});
+ if(/app|web|tienda|programa|codigo|mesa/.test(t)&&/codigo|agente|general/.test(x.tags))s+=25;return s}
 function convene(){
- const task=document.getElementById('task').value.trim().toLowerCase(); if(!task)return alert('Escribe la misión en el centro de la mesa');
- let present=IAS.filter(x=>!state[x.name].absent).map(x=>({x,s:score(x,task)})).sort((a,b)=>b.s-a.s).slice(0,8);
- let total=present.reduce((a,b)=>a+b.s,0), assigned=0;
- lastPlan=present.map((p,i)=>{let pct=i==present.length-1?100-assigned:Math.max(5,Math.round(p.s/total*100)); assigned+=pct;
-   let st=state[p.x.name]; st.use=Math.min(100,st.use+Math.ceil(pct/2)); if(st.use>=100){st.absent=true;st.until=Date.now()+3600000}
-   return {...p.x,pct,role:['Capitán del plan','Investigación','Construcción','Diseño','Revisión','Documentación','Pruebas','Reserva'][i]};});
+ const raw=document.getElementById('mission').value.trim(),t=raw.toLowerCase();
+ if(!raw)return alert('Escribe la misión en el pergamino');
+ let present=IAS.filter(x=>!state[x.name].absent).map(x=>({x,s:score(x,t)})).sort((a,b)=>b.s-a.s).slice(0,8);
+ let total=present.reduce((a,b)=>a+b.s,0),assigned=0;
+ lastPlan=present.map((p,i)=>{let pct=i===present.length-1?100-assigned:Math.max(5,Math.round(p.s/total*100));assigned+=pct;
+  let st=state[p.x.name];st.use=Math.min(100,st.use+Math.ceil(pct/3));if(st.use>=100)st.absent=true;
+  return{...p.x,pct,role:['Capitán del plan','Investigación','Construcción','Diseño','Revisión','Documentación','Pruebas','Reserva'][i]}});
  save();draw();
- document.getElementById('status').innerHTML=`🗳️ Votación: <b>${present.length} caballeros</b> presentes acuerdan repartirse la misión. Ausentes por límite: ${IAS.filter(x=>state[x.name].absent).length}`;
- document.getElementById('plan').innerHTML=lastPlan.map(p=>`<div class="card"><b>${p.name}</b> · Reino ${p.reino} <span style="float:right">${p.pct}%</span><div class="bar"><i style="width:${state[p.name].use}%"></i></div><p class="small">${p.role} · uso ${state[p.name].use}% ${state[p.name].absent?'· 💤 ausente por límite':''}</p><button class="ghost" onclick="copyPrompt('${p.name}')">Copiar encargo</button> <a href="${p.url}" target="_blank">Abrir IA ↗</a></div>`).join('');
+ const sp=document.getElementById('speech');sp.style.display='block';
+ lastPlan.forEach((p,i)=>setTimeout(()=>{sp.textContent='⚔️ '+p.name+': «Yo hago el '+p.pct+'% — '+p.role+'»';
+  document.querySelectorAll('.bubble').forEach(b=>b.classList.toggle('speaking',b.title.startsWith(p.name)));
+  if(i===lastPlan.length-1)setTimeout(()=>{sp.textContent='👑 ¡Acuerdo cerrado! A trabajar.'},900)},i*950));
+ document.getElementById('status').innerHTML=`🗳️ <b>${present.length} caballeros</b> acuerdan repartirse el 100%. Ausentes: ${IAS.filter(x=>state[x.name].absent).map(x=>x.name).join(', ')||'ninguno'}`;
+ document.getElementById('plan').innerHTML=lastPlan.map(p=>`<div class="card"><b>${p.name}</b> · Reino ${p.reino} <span style="float:right">${p.pct}%</span>
+ <div class="bar"><i style="width:${state[p.name].use}%"></i></div><p>${p.role} · uso ${state[p.name].use}% ${state[p.name].absent?'· 💤 ausente por límite':''}</p>
+ <button class="act" onclick="copyPrompt('${p.name}')">Copiar encargo</button> <a href="${p.url}" target="_blank">Abrir sesión ↗</a></div>`).join('');
 }
-function copyPrompt(name){const p=lastPlan.find(x=>x.name==name),t=document.getElementById('task').value;
- navigator.clipboard.writeText(`Eres ${name}, caballero de la Mesa Redonda MMHI.TEC. Tu parte es el ${p.pct}% (${p.role}) de esta misión: ${t}\nEntrega solo tu parte, clara y lista para unir con las demás IA. Si llegas a tu límite, avisa: LÍMITE ALCANZADO.`);alert('Encargo copiado para '+name)}
-function exportPlan(){const t=document.getElementById('task').value;const txt='MESA REDONDA IA\nMisión: '+t+'\n'+lastPlan.map(p=>`${p.name} (${p.reino}) ${p.pct}% ${p.role} ${p.url}`).join('\n');
+function copyPrompt(name){const p=lastPlan.find(x=>x.name===name),t=document.getElementById('mission').value;
+ navigator.clipboard.writeText(`Eres ${name}, caballero de la Mesa Redonda MMHI.TEC. Tu parte es el ${p.pct}% (${p.role}) de esta misión: ${t}\nEntrega solo tu parte, clara y lista para unir con las demás IA. Si llegas a tu límite, avisa: LÍMITE ALCANZADO.`);
+ alert('Encargo copiado para '+name)}
+function exportPlan(){const txt='MESA REDONDA IA\nSesión común: panelworkflow2@gmail.com\nMisión: '+document.getElementById('mission').value+'\n'+lastPlan.map(p=>`${p.name} (${p.reino}) ${p.pct}% ${p.role} ${p.url}`).join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='plan-mesa-redonda.txt';a.click()}
-function resetAll(){localStorage.removeItem('mesaIA');location.reload()}
-addEventListener('resize',draw);draw();
+draw();
 </script></body></html>
