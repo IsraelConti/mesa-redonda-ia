@@ -36,3 +36,9 @@ gh repo create IsraelConti/mesa-redonda-ia --public --source=. --remote=origin -
 La página usa `assets/mesa-redonda.webp`: mesa de Arturo con caballeros Lego reales, escudos, reinos, nombres y globos % interactivos sobre la misma imagen. La misión se escribe en el pergamino central.
 
 En Windows: doble clic en `INSTALAR.bat`.
+
+## Visual animado (v3)
+Los caballeros ya no son una imagen quieta: son figuras Lego en SVG animadas con CSS/JS.
+Saltan, marchan moviendo las piernas, blanden la espada, mueven el escudo, parpadean,
+al hablar dan un salto grande con la espada en alto y el ausente duerme 💤.
+La mesa brilla, las runas giran, hay antorchas, estandartes y chispas mágicas.

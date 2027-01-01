@@ -1,73 +1,164 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mesa Redonda de las IA — MMHI.TEC</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#120b06;color:#fff;font-family:Inter,system-ui,Segoe UI,Arial}
-#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;margin:auto;background:url(assets/mesa-redonda.webp) center/cover no-repeat;overflow:hidden;box-shadow:0 0 60px #000}
-.bubble{position:absolute;transform:translate(-50%,-50%);border:0;border-radius:18px;padding:1.1% 1.8%;font-weight:900;font-size:clamp(13px,2.4vw,34px);cursor:pointer;box-shadow:0 8px 20px #0009;color:#123}
-.bubble:after{content:"";position:absolute;left:45%;bottom:-9px;border:6px solid transparent;border-top-color:inherit}
-.bubble.absent{filter:grayscale(1);opacity:.55}
-#mission{position:absolute;left:39.5%;top:56%;width:24%;height:13%;background:transparent;border:2px dashed #7a4a1599;border-radius:8px;padding:8px;font:600 clamp(11px,1.25vw,18px) Georgia;color:#3b2410;resize:none;outline:none}
-#mission:focus{background:#fff3d655;border-color:#8a5a12}
-#convene{position:absolute;left:50%;top:72.5%;transform:translateX(-50%);background:linear-gradient(135deg,#f5c542,#ff8a00);border:0;border-radius:999px;padding:10px 20px;font-weight:900;font-size:clamp(12px,1.4vw,19px);cursor:pointer;box-shadow:0 10px 24px #000a}
-#sessions{position:absolute;left:50%;bottom:8.5%;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:96%}
-#sessions button{background:#111c;border:1px solid #f5c542;color:#fff;border-radius:999px;padding:6px 10px;font-weight:700;cursor:pointer;font-size:clamp(10px,1vw,14px)}
-#sessions button:hover{background:#f5c542;color:#111}
-#email{position:absolute;top:12.5%;right:2%;background:#000b;border:1px solid #f5c542;border-radius:999px;padding:6px 12px;font-size:clamp(10px,1vw,14px)}
+*{box-sizing:border-box}body{margin:0;background:#0d0703;color:#fff;font-family:Inter,system-ui,Segoe UI,Arial;overflow-x:hidden}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;margin:auto;overflow:hidden;background:
+ radial-gradient(ellipse at 50% 110%,#7a3b08 0,#3a1c05 42%,transparent 70%),
+ linear-gradient(#1b1030 0 34%,#3d2410 34% 62%,#241105 62%);
+ box-shadow:0 0 80px #000}
+#stage:before{content:"";position:absolute;inset:0;background:
+ repeating-linear-gradient(90deg,#0003 0 2px,transparent 2px 90px),
+ repeating-linear-gradient(0deg,#fff1 0 2px,transparent 2px 54px);opacity:.5}
+.window{position:absolute;top:4%;width:11%;height:30%;border-radius:50% 50% 8px 8px;background:linear-gradient(#8fd3ff,#e8fbff 55%,#ffd166);border:8px solid #2a1607;box-shadow:0 0 45px #9adcff88;animation:winGlow 4s ease-in-out infinite}
+@keyframes winGlow{50%{filter:brightness(1.25)}}
+.banner{position:absolute;top:0;width:7%;height:34%;clip-path:polygon(0 0,100% 0,100% 82%,50% 100%,0 82%);display:grid;place-items:center;font-size:clamp(18px,3vw,44px);transform-origin:top;animation:sway 3.4s ease-in-out infinite;z-index:2}
+@keyframes sway{0%,100%{transform:rotate(2.5deg)}50%{transform:rotate(-2.5deg)}}
+.torch{position:absolute;top:36%;font-size:clamp(24px,4vw,58px);filter:drop-shadow(0 0 18px orange);animation:flick .28s ease-in-out infinite alternate;z-index:3}
+@keyframes flick{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.16) rotate(3deg)}}
+#title{position:absolute;top:2.2%;left:50%;transform:translateX(-50%);z-index:9;text-align:center;font-family:Georgia,serif;font-weight:900;letter-spacing:.04em;font-size:clamp(18px,3.2vw,46px);color:#ffe9a8;text-shadow:0 3px 0 #7a3b08,0 0 28px #ffb300;white-space:nowrap;animation:titlePulse 3s ease-in-out infinite}
+@keyframes titlePulse{50%{transform:translateX(-50%) scale(1.03);text-shadow:0 3px 0 #7a3b08,0 0 46px #ffb300}}
+#email{position:absolute;top:10%;right:1.5%;z-index:9;background:#000b;border:1px solid #f5c542;border-radius:999px;padding:6px 12px;font-size:clamp(10px,1vw,14px)}
+#table{position:absolute;left:50%;top:61%;width:58%;height:47%;transform:translate(-50%,-50%);border-radius:50%;z-index:4;
+ background:radial-gradient(ellipse at 50% 42%,#a86a2c 0 34%,#7a4715 55%,#4a2708 78%,#2c1503);
+ border:10px solid #2c1503;box-shadow:0 34px 45px #000c,inset 0 0 0 6px #d99a3d,inset 0 0 70px #0009;animation:tableGlow 3s ease-in-out infinite}
+@keyframes tableGlow{50%{box-shadow:0 34px 45px #000c,inset 0 0 0 6px #ffd166,inset 0 0 95px #ffb30066,0 0 70px #ffb30055}}
+#runes{position:absolute;inset:6%;border-radius:50%;border:4px dashed #ffd166aa;animation:spin 26s linear infinite}
+#runes:before{content:"⚔ ✦ ♜ ✦ ⚔ ✦ ♜ ✦ ⚔ ✦ ♜ ✦";position:absolute;inset:0;display:grid;place-items:center;color:#ffe9a866;font-size:clamp(14px,2vw,30px);letter-spacing:2.2em;text-indent:2.2em}
+@keyframes spin{to{transform:rotate(360deg)}}
+#mission{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%) rotate(-1deg);width:34%;height:19%;z-index:7;background:linear-gradient(#fff3cf,#f3d99b);border:3px solid #8a5a12;border-radius:10px;padding:10px;font:700 clamp(11px,1.3vw,19px) Georgia;color:#3b2410;resize:none;outline:none;box-shadow:0 12px 24px #000a}
+#mission:focus{box-shadow:0 0 0 4px #ffd166,0 12px 24px #000a}
+#convene{position:absolute;left:50%;top:72%;transform:translateX(-50%);z-index:8;background:linear-gradient(135deg,#ffe066,#ff8a00);border:3px solid #7a3b08;border-radius:999px;padding:11px 24px;font-weight:1000;font-size:clamp(12px,1.5vw,21px);cursor:pointer;box-shadow:0 12px 26px #000b;animation:pulseBtn 1.5s ease-in-out infinite}
+#convene:hover{filter:brightness(1.15)}
+@keyframes pulseBtn{50%{transform:translateX(-50%) scale(1.08)}}
+#speech{position:absolute;left:50%;top:13.5%;transform:translateX(-50%);z-index:12;background:#fff;color:#111;border:3px solid #f5c542;border-radius:18px;padding:10px 18px;font-weight:1000;font-size:clamp(12px,1.5vw,21px);display:none;box-shadow:0 14px 32px #000b;animation:pop .35s cubic-bezier(.2,2.2,.4,1)}
+@keyframes pop{from{scale:.4;opacity:0}}
+.spark{position:absolute;z-index:3;color:#ffd166;pointer-events:none;animation:floatUp linear infinite;text-shadow:0 0 12px #ffb300}
+@keyframes floatUp{from{transform:translateY(20px) rotate(0);opacity:0}15%{opacity:1}to{transform:translateY(-46vh) rotate(240deg);opacity:0}}
+/* ===== CABALLEROS LEGO ANIMADOS ===== */
+.knight{position:absolute;width:10.5%;z-index:6;transform:translate(-50%,-50%);cursor:pointer;background:none;border:0;padding:0;
+ animation:bob var(--dur,1.15s) ease-in-out var(--delay,0s) infinite}
+.knight svg{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 10px 8px #000a)}
+@keyframes bob{0%,100%{transform:translate(-50%,-50%) translateY(0) rotate(-1.2deg)}50%{transform:translate(-50%,-50%) translateY(-9%) rotate(1.2deg)}}
+.knight .shadow{position:absolute;left:18%;right:18%;bottom:-4%;height:9%;background:#0009;border-radius:50%;filter:blur(3px);animation:shadowSquash var(--dur,1.15s) ease-in-out var(--delay,0s) infinite}
+@keyframes shadowSquash{50%{transform:scaleX(.72);opacity:.55}}
+.knight .arm-sword{transform-origin:78px 74px;animation:swing 1.5s ease-in-out var(--delay,0s) infinite}
+@keyframes swing{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-38deg)}}
+.knight .arm-shield{transform-origin:22px 74px;animation:shieldBob 1.15s ease-in-out var(--delay,0s) infinite}
+@keyframes shieldBob{50%{transform:rotate(10deg) translateY(-3px)}}
+.knight .leg-l{transform-origin:42px 118px;animation:step .58s ease-in-out var(--delay,0s) infinite}
+.knight .leg-r{transform-origin:58px 118px;animation:step .58s ease-in-out calc(var(--delay,0s) + .29s) infinite}
+@keyframes step{0%,100%{transform:rotate(13deg)}50%{transform:rotate(-13deg)}}
+.knight .head{transform-origin:50px 52px;animation:headBob 1.15s ease-in-out var(--delay,0s) infinite}
+@keyframes headBob{50%{transform:translateY(-2.5px) rotate(2deg)}}
+.knight .eyes{animation:blink 3.8s step-end var(--delay,0s) infinite}
+@keyframes blink{0%,92%,100%{opacity:1}95%{opacity:.1}}
+.knight .plume{transform-origin:50px 12px;animation:plumeWave .8s ease-in-out var(--delay,0s) infinite}
+@keyframes plumeWave{50%{transform:rotate(9deg)}}
+.knight:hover{animation:jumpSpin .65s ease-in-out infinite;z-index:11}
+@keyframes jumpSpin{0%,100%{transform:translate(-50%,-50%) translateY(0) rotate(0)}40%{transform:translate(-50%,-50%) translateY(-26%) rotate(-6deg) scale(1.14)}70%{transform:translate(-50%,-50%) translateY(-10%) rotate(6deg) scale(1.1)}}
+.knight.speaking{animation:bigJump .5s ease-in-out infinite;z-index:11}
+.knight.speaking .arm-sword{animation:raiseSword .5s ease-in-out infinite}
+@keyframes bigJump{0%,100%{transform:translate(-50%,-50%) translateY(0) scale(1.12)}50%{transform:translate(-50%,-50%) translateY(-30%) scale(1.22) rotate(-3deg)}}
+@keyframes raiseSword{50%{transform:rotate(-95deg)}}
+.knight.absent{animation:sleepy 2.6s ease-in-out infinite;filter:grayscale(.9);opacity:.62}
+.knight.absent .arm-sword,.knight.absent .leg-l,.knight.absent .leg-r{animation:none}
+@keyframes sleepy{50%{transform:translate(-50%,-47%) rotate(5deg)}}
+.zzz{position:absolute;top:-16%;right:2%;font-weight:1000;color:#bfe3ff;display:none;animation:zzzFloat 2s ease-in-out infinite;text-shadow:0 0 10px #69b7ff}
+.knight.absent .zzz{display:block}
+@keyframes zzzFloat{50%{transform:translateY(-12px) rotate(12deg) scale(1.25);opacity:.6}}
+.tag{position:absolute;left:50%;bottom:-13%;transform:translateX(-50%);background:#000c;border:1.5px solid var(--c);color:#fff;border-radius:999px;padding:2px 9px;font-weight:900;font-size:clamp(8px,.95vw,14px);white-space:nowrap;z-index:2}
+.bubble{position:absolute;top:-19%;left:56%;background:var(--c);color:#123;border-radius:999px;padding:3px 10px;font-weight:1000;font-size:clamp(10px,1.25vw,18px);box-shadow:0 7px 16px #000a;animation:bubblePulse 1.4s ease-in-out var(--delay,0s) infinite;z-index:2}
+.bubble:after{content:"";position:absolute;left:38%;bottom:-6px;border:5px solid transparent;border-top-color:var(--c)}
+@keyframes bubblePulse{50%{transform:translateY(-22%) scale(1.13) rotate(-3deg)}}
+#sessions{position:absolute;left:50%;bottom:2.2%;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:98%;z-index:9}
+#sessions button{background:#111d;border:1.5px solid #f5c542;color:#fff;border-radius:999px;padding:6px 11px;font-weight:800;cursor:pointer;font-size:clamp(10px,1vw,14px);transition:.15s}
+#sessions button:hover{background:#f5c542;color:#111;transform:translateY(-3px) scale(1.06)}
 main{max-width:1200px;margin:auto;padding:16px}.card{background:#ffffff14;border:1px solid #fff2;border-radius:16px;padding:12px;margin:10px 0}
-a{color:#ffd166}.bar{height:9px;background:#fff2;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#f5c542,#ef4444)}
+a{color:#ffd166}.bar{height:9px;background:#fff2;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#f5c542,#ef4444);transition:width .6s}
 button.act{background:#f5c542;border:0;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer}
-
-#stage:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 58%,transparent 35%,#ffd16622 48%,transparent 62%);animation:glow 2.8s ease-in-out infinite;pointer-events:none}
-#stage:before{content:"";position:absolute;top:-20%;left:-30%;width:35%;height:140%;background:linear-gradient(100deg,transparent,#fff5,transparent);transform:rotate(18deg);animation:sweep 5s ease-in-out infinite;pointer-events:none;z-index:3}
-@keyframes glow{50%{opacity:.25;transform:scale(1.04)}}
-@keyframes sweep{0%,55%{left:-35%}85%,100%{left:115%}}
-.bubble{animation:pulse 1.6s ease-in-out infinite;z-index:5}
-.bubble:hover{scale:1.18}
-@keyframes pulse{50%{transform:translate(-50%,-58%) scale(1.09)}}
-.bubble.speaking{animation:talk .45s ease-in-out infinite;background:#fff!important;outline:4px solid #f5c542}
-@keyframes talk{50%{transform:translate(-50%,-72%) scale(1.22) rotate(-2deg)}}
-.bubble.absent{animation:sleep 2.4s ease-in-out infinite}
-@keyframes sleep{50%{transform:translate(-50%,-42%) rotate(4deg)}}
-#speech{position:absolute;left:50%;top:15%;transform:translateX(-50%);z-index:8;background:#fff;color:#111;border-radius:18px;padding:10px 16px;font-weight:900;display:none;box-shadow:0 12px 30px #000a;animation:pop .35s}
-@keyframes pop{from{scale:.6;opacity:0}}
-#convene{animation:pulseBtn 1.8s infinite}@keyframes pulseBtn{50%{scale:1.06;filter:brightness(1.15)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:6s!important}}
 </style></head><body>
 <section id="stage" aria-label="Mesa Redonda de las IA">
-<div id="speech"></div><div id="email">Sesión común: <b>panelworkflow2@gmail.com</b></div>
-<textarea id="mission" placeholder="Escribe aquí la misión del Rey…"></textarea>
-<button id="convene" onclick="convene()">⚔️ Convocar y repartir</button>
-<div id="sessions"></div>
+ <div class="window" style="left:5%"></div><div class="window" style="right:5%"></div>
+ <div class="banner" style="left:20%;background:linear-gradient(#7c2d12,#dc2626)">♜</div>
+ <div class="banner" style="right:20%;background:linear-gradient(#1e3a8a,#2563eb);animation-delay:.7s">⚔</div>
+ <div class="torch" style="left:1.2%">🔥</div><div class="torch" style="right:1.2%;animation-delay:.14s">🔥</div>
+ <div id="title">⚔️ MESA REDONDA DE LAS IA ⚔️</div>
+ <div id="email">Sesión común: <b>panelworkflow2@gmail.com</b></div>
+ <div id="speech"></div>
+ <div id="table"><div id="runes"></div></div>
+ <textarea id="mission" placeholder="📜 Escribe aquí la misión del Rey…"></textarea>
+ <button id="convene" onclick="convene()">⚔️ Convocar y repartir</button>
+ <div id="knights"></div><div id="sessions"></div>
 </section>
 <main><h2>🗳️ Consejo, reparto y sesiones</h2>
-<p>Pulsa un globo % para marcar ese caballero ausente por límite o reactivarlo. Abre cada IA y entra manualmente con <b>panelworkflow2@gmail.com</b>; el programa no guarda ni teclea contraseñas ni códigos.</p>
+<p>Los caballeros se mueven solos: saltan, marchan, mueven la espada y el escudo. Pasa el ratón y saltan más. Pulsa un caballero para marcarlo ausente por límite 💤 o reactivarlo. Abre cada IA y entra manualmente con <b>panelworkflow2@gmail.com</b>; el programa no guarda ni teclea contraseñas ni códigos.</p>
 <div id="status" class="card">Esperando misión…</div><div id="plan"></div>
 <button class="act" onclick="exportPlan()">Exportar plan</button>
-<button class="act" onclick="localStorage.removeItem('mesaIA2');location.reload()">Reiniciar mesa</button>
+<button class="act" onclick="localStorage.removeItem('mesaIA3');location.reload()">Reiniciar mesa</button>
 </main>
 <script>
 const IAS=[
-{name:"Gemini",reino:"Google",color:"#bfe3ff",url:"https://gemini.google.com",tags:"general investigacion google voz",x:17,y:27,use:85},
-{name:"ChatGPT",reino:"OpenAI",color:"#7ee787",url:"https://chatgpt.com",tags:"general codigo voz imagen",x:45,y:21,use:92},
-{name:"Claude",reino:"Anthropic",color:"#c4b5fd",url:"https://claude.ai",tags:"codigo escritura documentos",x:68,y:22,use:88},
-{name:"Meta AI",reino:"Meta",color:"#ffb86b",url:"https://www.meta.ai",tags:"general voz imagen",x:86,y:33,use:80},
-{name:"DeepSeek",reino:"DeepSeek",color:"#d1d5db",url:"https://chat.deepseek.com",tags:"codigo razonamiento",x:69,y:58,use:78},
-{name:"Mistral",reino:"Mistral",color:"#5eead4",url:"https://chat.mistral.ai",tags:"codigo general",x:17,y:55,use:75},
-{name:"Grok",reino:"xAI",color:"#f3f4f6",url:"https://grok.com",tags:"actualidad voz imagen"},
-{name:"Copilot",reino:"Microsoft",color:"#7dd3fc",url:"https://copilot.microsoft.com",tags:"general office voz"},
-{name:"Perplexity",reino:"Perplexity",color:"#67e8f9",url:"https://www.perplexity.ai",tags:"investigacion fuentes"},
-{name:"Muse",reino:"Meta",color:"#c4b5fd",url:"https://muse.ai",tags:"agente tareas memoria"},
-{name:"Qwen",reino:"Alibaba",color:"#ddd6fe",url:"https://chat.qwen.ai",tags:"codigo general"},
-{name:"Poe",reino:"Quora",color:"#c7d2fe",url:"https://poe.com",tags:"general bots"}];
-let state=JSON.parse(localStorage.getItem('mesaIA2')||'{}');
+{name:"Gemini",reino:"Google",c:"#38bdf8",url:"https://gemini.google.com",tags:"general investigacion google voz",use:85},
+{name:"ChatGPT",reino:"OpenAI",c:"#22c55e",url:"https://chatgpt.com",tags:"general codigo voz imagen",use:92},
+{name:"Claude",reino:"Anthropic",c:"#f59e0b",url:"https://claude.ai",tags:"codigo escritura documentos",use:88},
+{name:"Meta AI",reino:"Meta",c:"#fb923c",url:"https://www.meta.ai",tags:"general voz imagen",use:80},
+{name:"DeepSeek",reino:"DeepSeek",c:"#818cf8",url:"https://chat.deepseek.com",tags:"codigo razonamiento",use:78},
+{name:"Mistral",reino:"Mistral",c:"#2dd4bf",url:"https://chat.mistral.ai",tags:"codigo general",use:75},
+{name:"Grok",reino:"xAI",c:"#e5e7eb",url:"https://grok.com",tags:"actualidad voz imagen"},
+{name:"Copilot",reino:"Microsoft",c:"#60a5fa",url:"https://copilot.microsoft.com",tags:"general office voz"},
+{name:"Perplexity",reino:"Perplexity",c:"#22d3ee",url:"https://www.perplexity.ai",tags:"investigacion fuentes"},
+{name:"Muse",reino:"Meta",c:"#c084fc",url:"https://muse.ai",tags:"agente tareas memoria"},
+{name:"Qwen",reino:"Alibaba",c:"#a78bfa",url:"https://chat.qwen.ai",tags:"codigo general"},
+{name:"Poe",reino:"Quora",c:"#f472b6",url:"https://poe.com",tags:"general bots"}];
+let state=JSON.parse(localStorage.getItem('mesaIA3')||'{}');
 IAS.forEach((x,i)=>state[x.name]??={use:x.use??(40+i*4)%80,absent:false});
 const stage=document.getElementById('stage');
-function save(){localStorage.setItem('mesaIA2',JSON.stringify(state))}
+/* chispas mágicas */
+for(let i=0;i<26;i++){const s=document.createElement('span');s.className='spark';s.textContent=['✦','✧','·','⚔'][i%4];
+ s.style.left=(4+Math.random()*92)+'%';s.style.bottom=(6+Math.random()*30)+'%';
+ s.style.fontSize=(10+Math.random()*18)+'px';s.style.animationDuration=(4+Math.random()*5)+'s';
+ s.style.animationDelay=(-Math.random()*6)+'s';stage.appendChild(s)}
+function knightSVG(x){
+ return `<svg viewBox="0 0 100 145" aria-hidden="true">
+  <g class="leg-l"><rect x="34" y="112" width="15" height="26" rx="4" fill="#334155"/><rect x="32" y="132" width="19" height="8" rx="3" fill="#1e293b"/></g>
+  <g class="leg-r"><rect x="52" y="112" width="15" height="26" rx="4" fill="#475569"/><rect x="50" y="132" width="19" height="8" rx="3" fill="#1e293b"/></g>
+  <rect x="30" y="66" width="40" height="50" rx="9" fill="${x.c}" stroke="#00000055" stroke-width="2"/>
+  <path d="M50 74 L64 80 V96 Q64 108 50 113 Q36 108 36 96 V80 Z" fill="#fff7d6" stroke="#7a3b08" stroke-width="2.5"/>
+  <text x="50" y="101" text-anchor="middle" font-size="19" font-weight="900" fill="#7a3b08" font-family="Georgia">${x.name[0]}</text>
+  <g class="arm-shield"><rect x="14" y="68" width="13" height="30" rx="6" fill="${x.c}" transform="rotate(18 20 74)"/>
+   <path d="M4 78 h26 v18 q0 14-13 19 q-13-5-13-19z" fill="#94a3b8" stroke="#f5c542" stroke-width="3"/>
+   <path d="M17 82 v26 M7 92 h20" stroke="#f5c542" stroke-width="3"/></g>
+  <g class="arm-sword"><rect x="72" y="68" width="13" height="30" rx="6" fill="${x.c}" transform="rotate(-24 78 74)"/>
+   <rect x="82" y="18" width="6" height="48" rx="3" fill="#e2e8f0" stroke="#94a3b8"/>
+   <path d="M85 4 L90 20 H80Z" fill="#f8fafc" stroke="#94a3b8"/>
+   <rect x="74" y="64" width="22" height="6" rx="3" fill="#f5c542"/><rect x="82" y="69" width="6" height="13" rx="3" fill="#7a3b08"/></g>
+  <g class="head">
+   <path class="plume" d="M50 2 Q66 4 68 18 Q56 12 50 16 Q44 12 32 18 Q34 4 50 2Z" fill="${x.c}"/>
+   <rect x="31" y="14" width="38" height="42" rx="11" fill="#cbd5e1" stroke="#64748b" stroke-width="2.5"/>
+   <rect x="31" y="14" width="38" height="13" rx="6" fill="#94a3b8"/>
+   <rect x="45" y="27" width="10" height="24" rx="3" fill="#94a3b8"/>
+   <g class="eyes"><circle cx="41" cy="39" r="3.4" fill="#111"/><circle cx="59" cy="39" r="3.4" fill="#111"/>
+   <circle cx="42.2" cy="37.8" r="1.1" fill="#fff"/><circle cx="60.2" cy="37.8" r="1.1" fill="#fff"/></g>
+   <path d="M42 50 Q50 55 58 50" stroke="#111" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  </g></svg>`}
+function save(){localStorage.setItem('mesaIA3',JSON.stringify(state))}
 function draw(){
- document.querySelectorAll('.bubble').forEach(e=>e.remove());
- IAS.filter(x=>x.x).forEach(x=>{const s=state[x.name],b=document.createElement('button');
-  b.className='bubble'+(s.absent?' absent':'');b.style.left=x.x+'%';b.style.top=x.y+'%';b.style.background=x.color;
-  b.textContent=s.absent?'💤':s.use+'%';b.title=x.name+' · Reino '+x.reino+' — clic: ausente/volver';
-  b.onclick=()=>{s.absent=!s.absent;if(!s.absent&&s.use>=100)s.use=0;save();draw()};stage.appendChild(b)});
+ const box=document.getElementById('knights');box.innerHTML='';
+ IAS.forEach((x,i)=>{
+  const s=state[x.name],a=(i/IAS.length)*Math.PI*2-Math.PI/2;
+  const px=50+Math.cos(a)*41, py=61+Math.sin(a)*33;
+  const b=document.createElement('button');
+  b.className='knight'+(s.absent?' absent':'');b.dataset.name=x.name;
+  b.style.left=px+'%';b.style.top=py+'%';b.style.setProperty('--c',x.c);
+  b.style.setProperty('--delay',(-i*.17)+'s');b.style.setProperty('--dur',(1.02+(i%4)*.11)+'s');
+  b.style.zIndex=py>61?8:5;
+  b.title=x.name+' · Reino '+x.reino+' — clic: ausente/volver';
+  b.innerHTML=`<span class="shadow"></span><span class="zzz">💤 Zzz</span>
+   <span class="bubble">${s.absent?'💤':s.use+'%'}</span>${knightSVG(x)}
+   <span class="tag">${x.name}</span>`;
+  b.onclick=()=>{s.absent=!s.absent;if(!s.absent&&s.use>=100)s.use=0;save();draw()};
+  box.appendChild(b)});
  document.getElementById('sessions').innerHTML=
   IAS.map(x=>`<button onclick="window.open('${x.url}','_blank')">${state[x.name].absent?'💤 ':''}${x.name} ↗</button>`).join('')+
   `<button onclick="openAll()">Abrir todas</button>`;
@@ -87,8 +178,9 @@ function convene(){
  save();draw();
  const sp=document.getElementById('speech');sp.style.display='block';
  lastPlan.forEach((p,i)=>setTimeout(()=>{sp.textContent='⚔️ '+p.name+': «Yo hago el '+p.pct+'% — '+p.role+'»';
-  document.querySelectorAll('.bubble').forEach(b=>b.classList.toggle('speaking',b.title.startsWith(p.name)));
-  if(i===lastPlan.length-1)setTimeout(()=>{sp.textContent='👑 ¡Acuerdo cerrado! A trabajar.'},900)},i*950));
+  document.querySelectorAll('.knight').forEach(b=>b.classList.toggle('speaking',b.dataset.name===p.name));
+  if(i===lastPlan.length-1)setTimeout(()=>{sp.textContent='👑 ¡Acuerdo cerrado! A trabajar.';
+   document.querySelectorAll('.knight').forEach(b=>b.classList.remove('speaking'))},1000)},i*1000));
  document.getElementById('status').innerHTML=`🗳️ <b>${present.length} caballeros</b> acuerdan repartirse el 100%. Ausentes: ${IAS.filter(x=>state[x.name].absent).map(x=>x.name).join(', ')||'ninguno'}`;
  document.getElementById('plan').innerHTML=lastPlan.map(p=>`<div class="card"><b>${p.name}</b> · Reino ${p.reino} <span style="float:right">${p.pct}%</span>
  <div class="bar"><i style="width:${state[p.name].use}%"></i></div><p>${p.role} · uso ${state[p.name].use}% ${state[p.name].absent?'· 💤 ausente por límite':''}</p>
