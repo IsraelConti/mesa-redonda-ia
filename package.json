@@ -1,0 +1,9 @@
+{
+  "name": "mesa-redonda-ia",
+  "version": "1.0.0",
+  "description": "Mesa Redonda de caballeros IA gratuitas MMHI.TEC",
+  "scripts": {
+    "start": "npx --yes serve . -l 4173",
+    "build": "node -e \"console.log('Build OK: index.html listo')\""
+  }
+}

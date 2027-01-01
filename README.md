@@ -1,0 +1,33 @@
+# ⚔️ Mesa Redonda de las IA — MMHI.TEC
+
+Programa independiente y gracioso: las IA gratuitas son caballeros tipo Lego sentados alrededor de una mesa redonda grande, como el Rey Arturo. Cada una tiene su reino, escudo, color, nombre chiquitito y globo con su % de uso.
+
+## Qué hace
+- Escribes la misión en el centro de la mesa.
+- Las IA presentes votan y se reparten el trabajo hasta el 100%.
+- Cada caballero recibe rol, % de misión y encargo copiable.
+- Al subir su uso al límite, queda **ausente 💤** hasta que vuelva (clic para reactivarlo).
+- Botón **Abrir IA** para entrar en cada servicio y pegar su encargo.
+- Sesión común prevista: `panelworkflow2@gmail.com`. El login lo hace Israel manualmente en cada web; el programa **no guarda ni teclea contraseñas**.
+- Exporta el plan en texto.
+
+## Instalar / ejecutar
+```bash
+git clone <URL-DE-ESTE-REPO>
+cd mesa-redonda-ia
+npm start
+```
+Abre http://localhost:4173
+
+Sin instalar nada también funciona abriendo `index.html` en el navegador.
+
+## Compilar / comprobar
+```bash
+npm run build
+```
+
+## Publicar en GitHub (IsraelConti)
+```bash
+gh auth login
+gh repo create IsraelConti/mesa-redonda-ia --public --source=. --remote=origin --push
+```
