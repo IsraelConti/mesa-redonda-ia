@@ -57,3 +57,32 @@ Three.js/WebGL: sala de piedra, mesa de Arturo y 12 caballeros Lego en 3D con ye
 - Botón **DESCARGAR RESULTADO** en el panel cuando termina.
 - Nota honesta: el trabajo se genera en el navegador; las IA externas se abren
   con su encargo copiado, no se les teclean contraseñas.
+
+## Layout v6: caballeros protagonistas
+- Cámara alejada y encuadre automático según pantalla: mesa y los 12
+  caballeros enteros visibles en el centro.
+- Misión en una **barra fina abajo** (input + DICTAR + CONVOCAR + PLAN),
+  sin tapar la escena.
+- Reparto (izquierda) y Desarrollo en vivo (derecha) en paneles
+  laterales pequeños y **plegables** con su cabecera.
+- Título en una pastilla pequeña arriba.
+
+## Interactivo + establo (v7)
+- Cámara: arrastrar para mover/girar, rueda o pellizcar para zoom, y
+  botones **＋ / － / ⟲ / ⟳ / ⤢** (mantener pulsado = continuo;
+  ⤢ vuelve a encuadrar mesa y caballeros enteros).
+- Cada misión sube el uso de los caballeros; al llegar al **100%**
+  quedan ausentes y se van al **establo** 🐴: allí hacen tiempo
+  echando heno a 3 caballos que comen y mueven la cola.
+- Clic en un caballero = ausente al establo / vuelve a la mesa
+  (al volver, uso a 0).
+
+## Tronos y sentados (v8)
+- Cada caballero tiene su **trono de época**: respaldo alto tapizado
+  con su color y escudo, reposabrazos, bolas y pináculos dorados.
+- Están **sentados** (muslo horizontal, espinilla colgando y pie
+  balanceándose), ya no marchan en el sitio.
+- Sentados se mueven: gesticulan con ambos brazos, hablan girándose
+  hacia los vecinos, se inclinan, levantan la **espada** al hablar y
+  brindan con su **copa dorada** de vez en cuando.
+- Solo se levantan para ir/volver del establo cuando están ausentes.
